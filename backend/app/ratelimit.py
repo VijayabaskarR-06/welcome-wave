@@ -88,7 +88,7 @@ GROUPS = (
     Group("auth", frozenset({"POST"}), re.compile(r"^/api/(demo/login|signup|invitations/accept|demo/invitations/accept)/?$"), False),
     Group("chat", frozenset({"POST"}), re.compile(r"^/api/(chat|ask(/[^/]+)?|tasks/[^/]+/presubmit-review)/?$"), True),  # each calls the model
     # each runs an agent (the Scout, the Coach, the Planner, the Keeper, or every agent's tick) inside the request
-    Group("agents", frozenset({"POST"}), re.compile(r"^/api/(onboardings/[^/]+/summaries|handovers|agents/tick)/?$"), True),
+    Group("agents", frozenset({"POST"}), re.compile(r"^/api/(onboardings/[^/]+/summaries|handovers|agents/tick|reimbursements/parse-receipt|reimbursements/[^/]+/analyze|team-chat/channels/[^/]+/summarize)/?$"), True),
     Group("agents", frozenset({"GET"}), re.compile(r"^/api/onboardings/[^/]+/(first-task/shortlist|completion)/?$"), True),
     Group("preboarding", None, re.compile(r"^/api/preboarding(/|$)"), False),
     Group("webhooks", None, re.compile(r"^/webhooks/"), False),
@@ -247,6 +247,8 @@ def body_limit(method: str, path: str, settings) -> int:
     """The largest request body a route takes, in bytes: an upload's own limit (plus room for the form around it), GitHub's
     and Calendly's deliveries (GitHub sends up to 25 MB), a crash report (16 KB), and MAX_JSON_KB for everything else."""
     if method == "POST" and re.match(r"^/api/projects/[^/]+/documents/?$", path):
+        return settings.max_upload_mb * MiB + MiB
+    if method == "POST" and re.match(r"^/api/reimbursements(/parse-receipt)?/?$", path):
         return settings.max_upload_mb * MiB + MiB
     if method in {"POST", "PUT"} and re.match(r"^/api/meetings/[^/]+/recording/?$", path):  # self-hosted: the file itself
         return settings.max_recording_mb * MiB + MiB

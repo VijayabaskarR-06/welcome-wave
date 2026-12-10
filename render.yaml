@@ -18,9 +18,11 @@ services:
         value: prod
       - key: DATA_DIR
         value: /data
-      # Vercel rewrite + Render edge proxy append two X-Forwarded-For hops.
+      # Trust only the X-Forwarded-For entry Render's edge appends. "2" would also trust the entry before it, which a
+      # caller who reaches the onrender.com URL directly (skipping Vercel) writes themselves, and so picks the address
+      # the rate limits charge. Signed-in requests are still limited per person.
       - key: RATE_LIMIT_TRUSTED_HOPS
-        value: "2"
+        value: "1"
       # Keep pools and worker threads conservative for Render Free (512 MB RAM).
       - key: LOCAL_WORKERS
         value: "2"
@@ -36,6 +38,16 @@ services:
         value: gemini-3.5-flash
       - key: MODEL_FALLBACK
         value: gemini-3.5-flash,gemini-3.1-flash-lite,gemini-2.5-flash
+      - key: ANTHROPIC_BASE_URL
+        value: https://api.fableaiapi.com
+      - key: CLAUDE_MODEL_FAST
+        value: claude-haiku-4-5-20251001
+      - key: CLAUDE_MODEL_SMART
+        value: claude-sonnet-4-5-20250929
+      - key: CLAUDE_MODEL_FALLBACK
+        value: claude-sonnet-4-6,claude-haiku-4-5-20251001
+      - key: DEMO_SHOWCASE
+        value: "true"
       - key: SIGNUP_ENABLED
         value: "true"
 
@@ -55,6 +67,17 @@ services:
       - key: FIREBASE_AUTH_DOMAIN
         sync: false # <firebase-project-id>.firebaseapp.com
       - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # Trace agent runs to the project's LangSmith workspace. Keep the key in Render, never in this file.
+      - key: LANGSMITH_TRACING
+        value: "true"
+      - key: LANGSMITH_PROJECT
+        value: welcome-wave-production
+      - key: LANGSMITH_ENDPOINT
+        value: https://api.smith.langchain.com
+      - key: LANGSMITH_API_KEY
         sync: false
 
       # --- Recommended persistent secrets (so tokens/links survive container restarts) ---

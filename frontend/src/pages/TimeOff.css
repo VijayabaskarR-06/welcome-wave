@@ -1,0 +1,756 @@
+/* Welcome Wave — Interactive Squad Time Off Planner (Alabaster/Obsidian + Teal + Navy) */
+.lv-shell {
+  max-width: var(--page-w);
+  margin: 0;
+  padding: 0 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lv-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lv-head-left h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.lv-rule-chip {
+  font-family: var(--code);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+/* ---- 3 Elevated Radial Balance Cards ---- */
+.lv-dials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 840px) {
+  .lv-dials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lv-dial-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-xs);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  transition: border-color 0.16s var(--ease), background 0.16s var(--ease), box-shadow 0.16s var(--ease), transform 0.16s var(--ease);
+}
+
+.lv-dial-card:hover {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-s);
+  transform: translateY(-1px);
+}
+
+.lv-dial-card.selected,
+.lv-dial-card.selected:hover {
+  border-color: var(--primary-fill);
+  background: var(--primary-wash);
+  box-shadow: inset 3px 0 0 var(--primary-fill), var(--shadow-xs);
+  transform: none;
+}
+
+.lv-dial-ring {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.lv-dial-ring svg {
+  transform: rotate(-90deg);
+}
+
+.lv-dial-ring circle {
+  transition: stroke-dasharray 0.4s var(--ease-out);
+}
+
+.lv-dial-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--code);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.lv-dial-num small {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.lv-dial-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lv-dial-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lv-dial-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--code);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.lv-dial-cap {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* ---- Smart Quick Presets Strip ---- */
+.lv-preset-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lv-presets {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.lv-preset-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.14s, background 0.14s, color 0.14s, transform 0.12s;
+}
+
+.lv-preset-btn:hover {
+  background: var(--primary-wash);
+  border-color: var(--primary-fill);
+  color: var(--primary-text);
+  transform: translateY(-1px);
+}
+
+.lv-preset-btn.smart {
+  background: var(--primary-wash);
+  border-color: var(--primary-line);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+/* ---- Calendar + Booking Split ---- */
+.lv-planner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .lv-planner-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lv-cal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lv-ooo-pop {
+  border: 1px solid var(--panel-line-strong);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lv-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lv-cal-month {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.lv-cal-nav {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.lv-cal-nav button {
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+}
+
+.lv-cal-nav button:hover {
+  background: var(--hover);
+  border-color: var(--primary-fill);
+  color: var(--primary-text);
+}
+
+.lv-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+  font-family: var(--code);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.lv-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.lv-day {
+  min-height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 6px 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  cursor: pointer;
+  position: relative;
+  color: var(--ink);
+  transition: border-color 0.14s, background 0.14s, transform 0.1s;
+}
+
+.lv-day.outside {
+  background: var(--steel);
+  border-color: transparent;
+  color: var(--ink-faint);
+}
+
+.lv-day.outside .lv-day-num {
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.lv-day.past-muted {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+.lv-day.past-muted .lv-day-num {
+  color: var(--ink-muted);
+}
+
+.lv-day.weekend {
+  background: var(--surface-2);
+  color: var(--ink-muted);
+}
+
+.lv-day:hover:not(.outside) {
+  background: var(--hover);
+  border-color: var(--primary-fill);
+  color: var(--ink);
+}
+
+.lv-day.in-range,
+.lv-day.in-range:hover {
+  background: var(--primary-wash);
+  border-color: var(--primary-line);
+  color: var(--ink);
+}
+
+.lv-day.hover-preview {
+  background: var(--primary-wash);
+  border-style: dashed;
+  border-color: var(--primary-fill);
+}
+
+.lv-day.edge,
+.lv-day.edge:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.lv-day.edge .lv-day-num {
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+.lv-day.edge .lv-mini-pip {
+  background: rgb(0 0 0 / 0.24);
+  color: var(--on-primary);
+  border-color: rgb(255 255 255 / 0.28);
+}
+
+.lv-day.today {
+  box-shadow: inset 0 0 0 1.5px var(--primary-fill);
+}
+
+.lv-day-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.lv-day-num {
+  font-family: var(--code);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lv-heat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.lv-heat-dot.warn {
+  background: var(--warning);
+}
+
+.lv-heat-dot.full {
+  background: var(--danger);
+}
+
+.lv-day-dots {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.lv-mini-pip {
+  font-family: var(--code);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--info-wash);
+  color: var(--info);
+  border: 1px solid var(--info-line);
+}
+
+.lv-mini-pip.mine-approved {
+  background: var(--success-wash);
+  color: var(--success);
+  border: 1px solid var(--success-line);
+}
+
+.lv-mini-pip.mine-pending {
+  background: var(--warning-wash);
+  color: var(--warning);
+  border: 1px solid var(--warning-line);
+}
+
+.lv-cal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* ---- Squad Timeline (Gantt Swimlane) ---- */
+.lv-gantt-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.lv-gantt-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.lv-gantt-table th,
+.lv-gantt-table td {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 7px 4px;
+  text-align: center;
+}
+
+.lv-gantt-table th:last-child,
+.lv-gantt-table td:last-child {
+  border-right: 0;
+}
+
+.lv-gantt-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.lv-gantt-table thead th {
+  background: var(--surface-2);
+  font-family: var(--code);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.lv-gantt-table thead th.today-col {
+  background: var(--primary-wash);
+  color: var(--primary-text);
+}
+
+.lv-gantt-person {
+  text-align: left !important;
+  padding: 8px 12px !important;
+  min-width: 150px;
+  background: var(--surface);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.lv-gantt-name {
+  font-weight: 600;
+  color: var(--ink);
+  display: block;
+}
+
+.lv-gantt-squad {
+  font-family: var(--code);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.lv-gantt-cell {
+  height: 36px;
+  padding: 3px !important;
+}
+
+.lv-gantt-cell.selected-col {
+  background: var(--primary-wash);
+}
+
+.lv-gantt-bar {
+  display: block;
+  width: 100%;
+  height: 22px;
+  border-radius: 6px;
+  font-family: var(--code);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 22px;
+  text-transform: uppercase;
+}
+
+.lv-gantt-bar.approved {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.lv-gantt-bar.pending {
+  background: var(--warning-wash);
+  color: var(--warning);
+  border: 1px dashed var(--warning);
+}
+
+/* ---- Booking Dock ---- */
+.lv-dock {
+  border: 1px solid var(--panel-line-strong);
+  border-radius: var(--radius-l);
+  padding: 22px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.lv-dock h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lv-range-banner {
+  background: var(--field);
+  border: 1px solid var(--panel-line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lv-range-dates {
+  font-family: var(--code);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lv-range-days {
+  font-family: var(--code);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.lv-coverage-bar {
+  background: var(--field);
+  border: 1px solid var(--panel-line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lv-coverage-bar.risk {
+  background: var(--danger-wash);
+  border-color: var(--danger-line);
+}
+
+.lv-coverage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.lv-coverage-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.lv-coverage-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s var(--ease-out);
+}
+
+.lv-checks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.lv-check-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 9px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--success-wash);
+  color: var(--success);
+  border: 1px solid var(--success-line);
+}
+
+.lv-check-pill.bad {
+  background: var(--danger-wash);
+  color: var(--danger);
+  border-color: var(--danger-line);
+}
+
+.lv-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* ---- Requests & Approvals ---- */
+.lv-list-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.lv-list-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lv-list-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lv-req-row {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  transition: background 0.14s;
+}
+
+.lv-req-row:hover {
+  background: var(--hover);
+}
+
+.lv-req-row:last-child {
+  border-bottom: 0;
+}
+
+.lv-req-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.lv-days-badge {
+  font-family: var(--code);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--primary-wash);
+  color: var(--primary-text);
+  border: 1px solid var(--primary-line);
+  flex-shrink: 0;
+}
+
+.lv-req-dates {
+  font-family: var(--code);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lv-req-sub {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.lv-req-brief {
+  margin-top: 5px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border-left: 2.5px solid var(--primary-fill);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.lv-note-inline {
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 12px;
+  color: var(--ink);
+  width: 175px;
+}

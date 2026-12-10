@@ -15,7 +15,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import agents, audit, client_errors, code_tour, knowledge_risk, kt_planner, lifecycle, members, outbox, routes, stream, uploads, voice, webhooks
+from app.api import agents, audit, client_errors, code_tour, knowledge_risk, kt_planner, lifecycle, members, outbox, routes, stream, uploads, voice, webhooks, workplace
 from app.api import board
 from app.api import legal
 from app.config import get_settings
@@ -130,6 +130,10 @@ async def lifespan(app: FastAPI):
         from app import selfhost
 
         background += selfhost.start(container)
+    if settings.demo_showcase and not settings.is_demo:
+        from app import showcase
+
+        showcase.start_background_seed(container)
     background += audit.on_start(container)  # audit-log timestamps in memory; the retention purge in self-hosted mode
     log.info("started", extra={"extra_fields": {"mode": settings.mode, "env": settings.env, "ai": settings.ai_ready}})
     yield
@@ -203,6 +207,7 @@ def create_app() -> FastAPI:
     app.include_router(stream.router, prefix="/api")
     app.include_router(lifecycle.router, prefix="/api")  # the onboarding lifecycle (app/lifecycle)
     app.include_router(voice.router, prefix="/api")  # live Agora/Murf employee voice sessions
+    app.include_router(workplace.router, prefix="/api")  # reimbursements, leave planner & team-scoped chat
     app.include_router(board.router, prefix="/api")  # the milestone board (app/lifecycle/board.py)
     for insight in (knowledge_risk, kt_planner, code_tour):  # the three insight views, one module each
         app.include_router(insight.router, prefix="/api")
@@ -217,6 +222,10 @@ def create_app() -> FastAPI:
         from app.api import demo
 
         app.include_router(demo.router, prefix="/api")
+    elif settings.demo_showcase:  # optional isolated showcase accounts underneath the production sign-in form
+        from app import showcase
+
+        app.include_router(showcase.router, prefix="/api")
     return app
 
 
